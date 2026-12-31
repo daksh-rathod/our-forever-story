@@ -185,36 +185,41 @@ button:disabled{opacity:.35;cursor:default}
 <div class="hint">Turn the pages manually · Tap Next or Previous ♥</div>
 
 <script>
-const pages=[...document.querySelectorAll('.page')];
-const next=document.getElementById('next');
-const prev=document.getElementById('prev');
-const counter=document.getElementById('counter');
-const bar=document.getElementById('bar');
+const pages = [...document.querySelectorAll('.page')];
+const next = document.getElementById('next');
+const prev = document.getElementById('prev');
+const counter = document.getElementById('counter');
+const bar = document.getElementById('bar');
 
-let current=0;
-const total=pages.length;
+let current = 0;
+const total = pages.length;
 
-function draw(){
-  pages.forEach((p,i)=>{
-    p.classList.toggle('flipped',i<current);
-    p.style.zIndex=i<current?i+1:pages.length-i+1;
+function draw() {
+  pages.forEach((p, i) => {
+    p.classList.toggle('flipped', i < current);
+    p.style.zIndex = i < current ? i + 1 : total - i + 1;
   });
 
-  counter.textContent=current===0
-    ?'Cover · 1 / '+total
-    :'Page '+(current+1)+' / '+total;
+  counter.textContent = 'Page ' + (current + 1) + ' / ' + total;
 
-  prev.disabled=current===0;
-  next.disabled=current===total-1;
-  bar.style.width=((current+1)/total*100)+'%';
+  prev.disabled = current === 0;
+  next.disabled = current === total - 1;
+
+  bar.style.width = ((current + 1) / total * 100) + '%';
 }
 
-next.addEventListener('click',()=>{
-  if(current<total-1){current++;draw();}
+next.addEventListener('click', () => {
+  if (current < total - 1) {
+    current++;
+    draw();
+  }
 });
 
-prev.addEventListener('click',()=>{
-  if(current>0){current--;draw();}
+prev.addEventListener('click', () => {
+  if (current > 0) {
+    current--;
+    draw();
+  }
 });
 
 draw();
