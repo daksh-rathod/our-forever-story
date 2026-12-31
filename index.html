@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#21191d">
+<title>Our Story — Cheers to Foreverness</title>
+<style>
+:root{--ink:#fff7ed;--rose:#d9a5a0;--gold:#e9c99a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#49313a,#21191d 70%);color:var(--ink);font-family:Georgia,serif;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:24px 14px}
+header{text-align:center;margin-bottom:14px}
+.kicker{font:10px/1.5 Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+header h1{font-size:clamp(22px,5vw,34px);font-weight:normal;letter-spacing:1px;margin:8px 0}
+header p{font-style:italic;color:#e9cfc5;margin:0;font-size:14px}
+.book-wrap{width:min(92vw,420px);height:min(122vw,560px);max-height:560px;perspective:1800px;position:relative;filter:drop-shadow(0 24px 30px #0008)}
+.book{position:absolute;inset:0;transform-style:preserve-3d}
+.page{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.72,.18,1);border-radius:5px 13px 13px 5px}
+.page.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;border:1px solid #c7a779;border-radius:5px 13px 13px 5px;background:#f1dfc2;color:#4d302e}
+.face.back{transform:rotateY(180deg)}
+.photo{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.82);transform:scale(1.015)}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,14,17,.22),rgba(22,14,17,.58))}
+.paper{position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,244,222,.83),rgba(255,239,215,.66));}
+.copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(22px,6vw,42px);z-index:1;color:#3d2928;text-shadow:0 1px 0 #fff8}
+.copy.light{color:#fff8ef;text-shadow:0 2px 10px #1a1010}
+.copy.light:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1b11104d,#1b1110a8);z-index:-1}
+.eyebrow{font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#a66d66;margin-bottom:15px}
+.light .eyebrow{color:#f5d6ad}
+.copy h2{font-size:clamp(25px,7vw,39px);line-height:1.12;font-weight:normal;margin:4px 0 17px}
+.copy p{font-size:clamp(14px,3.7vw,17px);line-height:1.7;max-width:310px;margin:5px 0}
+.heart{font-size:27px;color:#a34d5b;margin:9px}
+.light .heart{color:#ffe0cf}
+.page-no{position:absolute;bottom:16px;left:0;right:0;text-align:center;font:10px Arial,sans-serif;letter-spacing:2px;opacity:.8}
+.controls{display:flex;align-items:center;gap:14px;margin-top:22px}
+button{font:12px Arial,sans-serif;letter-spacing:.5px;color:#fff4e8;background:#80545a;border:1px solid #c99a91;border-radius:30px;padding:12px 19px;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+#counter{font:11px Arial,sans-serif;letter-spacing:1px;color:#e7c9bd;min-width:75px;text-align:center}
+.progress{width:min(82vw,330px);height:2px;background:#ffffff30;margin-top:15px}
+.progress span{display:block;height:100%;width:0;background:#e8c49a;transition:width .3s}
+.hint{font:11px Arial,sans-serif;color:#d5b9b1;margin-top:12px;text-align:center}
+@media(max-height:700px){.book-wrap{height:min(105vw,440px)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">A little book of us</div>
+  <h1>THE STORY THAT FOUND US</h1>
+  <p>Two fanpages · One love · Since 2021</p>
+</header>
+
+<div class="book-wrap">
+<div class="book" id="book">
+  <!-- Sheet 1 -->
+  <section class="page">
+    <div class="face">
+      <div class="photo" style="background-image:url('assets/together.jpeg')"></div>
+      <div class="copy light">
+        <div class="eyebrow">Our story · 2021 — forever</div>
+        <h2>THE STORY<br>THAT FOUND US</h2>
+        <div class="heart">♥</div>
+        <p>Two strangers. Two fanpages. One beautiful forever.</p>
+        <p style="margin-top:22px;font:10px Arial;letter-spacing:3px">OPEN OUR STORY</p>
+      </div>
+    </div>
+    <div class="face back">
+      <div class="photo" style="background-image:url('assets/car-memory.jpeg')"></div>
+      <div class="copy light">
+        <div class="eyebrow">Chapter one · 2021</div>
+        <h2>It started with a follow.</h2>
+        <p>She had a Shraddha Kapoor fanpage. I had a Disha Patani fanpage.</p>
+        <p>Two Instagram pages brought two strangers into the same little world.</p>
+        <div class="heart">♡</div><div class="page-no">01 · THE BEGINNING</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sheet 2 -->
+  <section class="page">
+    <div class="face">
+      <div class="photo" style="background-image:url('assets/ride-together.jpeg')"></div>
+      <div class="copy light">
+        <div class="eyebrow">Chapter two</div>
+        <h2>One message became a thousand.</h2>
+        <p>We started talking, sharing our days and becoming part of each other's everyday life.</p>
+        <p>Without even noticing, you became my favourite notification.</p>
+        <div class="page-no">02 · THE CONVERSATIONS</div>
+      </div>
+    </div>
+    <div class="face back">
+      <div class="photo" style="background-image:url('assets/selfie-memory.jpeg')"></div>
+      <div class="copy light">
+        <div class="eyebrow">Chapter three</div>
+        <h2>Love beyond a screen.</h2>
+        <p>We dated online, missed each other from afar and held on to the dream of finally being together.</p>
+        <p>Four years of waiting, believing and choosing us.</p>
+        <div class="page-no">03 · THE WAIT</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sheet 3 -->
+  <section class="page">
+    <div class="face">
+      <div class="photo" style="background-image:url('assets/first-meeting.jpeg')"></div>
+      <div class="copy light">
+        <div class="eyebrow">22 July 2025</div>
+        <h2>The day the screen disappeared.</h2>
+        <p>Our first meeting. After all those years, the person we had missed was finally right there.</p>
+        <p>One date that became a forever memory.</p>
+        <div class="heart">♥</div><div class="page-no">04 · OUR FIRST MEETING</div>
+      </div>
+    </div>
+    <div class="face back">
+      <div class="photo" style="background-image:url('assets/together.jpeg')"></div>
+      <div class="copy light">
+        <div class="eyebrow">Chapter five</div>
+        <h2>We stood together.</h2>
+        <p>We faced everything life placed in front of us. Through the beautiful days and the difficult ones, we stood by each other.</p>
+        <p>Not a perfect story. A real one, written by two people who kept choosing each other.</p>
+        <div class="page-no">05 · SIDE BY SIDE</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sheet 4 -->
+  <section class="page">
+    <div class="face">
+      <div class="photo" style="background-image:url('assets/selfie-memory.jpeg')"></div>
+      <div class="copy light">
+        <div class="eyebrow">A little reminder</div>
+        <h2>My favourite person.</h2>
+        <p>Thank you for the laughter, the patience, the effort and the countless moments that made this love ours.</p>
+        <p>Every version of life is better with you beside me.</p>
+        <div class="heart">♡</div><div class="page-no">06 · STILL FALLING</div>
+      </div>
+    </div>
+    <div class="face back">
+      <div class="photo" style="background-image:url('assets/ride-together.jpeg')"></div>
+      <div class="copy light">
+        <div class="eyebrow">The next chapter</div>
+        <h2>Here comes 2027.</h2>
+        <p>Another year, another chapter, another chance to make memories together.</p>
+        <p>We made it from those first Instagram conversations to this moment.</p>
+        <div class="page-no">07 · A NEW YEAR</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final sheet -->
+  <section class="page">
+    <div class="face">
+      <div class="photo" style="background-image:url('assets/together.jpeg')"></div>
+      <div class="copy light">
+        <div class="eyebrow">Our next chapter · 2027</div>
+        <h2>WE ARE ENTERING<br>2027 TOGETHER.</h2>
+        <div class="heart">♥ ∞ ♥</div>
+        <p>To more adventures, more healing, more laughter and a love that keeps growing.</p>
+        <h2 style="font-size:clamp(23px,6vw,32px);margin-top:18px">Cheers to foreverness.</h2>
+        <p>May it always be us.</p>
+        <div class="page-no">08 · TO BE CONTINUED…</div>
+      </div>
+    </div>
+    <div class="face back">
+      <div class="photo" style="background-image:url('assets/first-meeting.jpeg')"></div>
+      <div class="copy light">
+        <div class="eyebrow">The end of this book</div>
+        <h2>Never the end of us.</h2>
+        <div class="heart">∞</div>
+        <p>Our story began with a simple hello. The best pages are still waiting to be written.</p>
+        <p><i>Forever yours. ♥</i></p>
+        <div class="page-no">OUR STORY CONTINUES</div>
+      </div>
+    </div>
+  </section>
+</div>
+</div>
+
+<div class="controls">
+  <button id="prev" type="button">← Previous</button>
+  <span id="counter">Cover · 1 / 10</span>
+  <button id="next" type="button">Next page →</button>
+</div>
+<div class="progress"><span id="bar"></span></div>
+<div class="hint">Turn the pages manually · Tap Next or Previous ♥</div>
+
+<script>
+const pages=[...document.querySelectorAll('.page')];
+const next=document.getElementById('next');
+const prev=document.getElementById('prev');
+const counter=document.getElementById('counter');
+const bar=document.getElementById('bar');
+let current=0;
+function draw(){
+  pages.forEach((p,i)=>{
+    p.classList.toggle('flipped',i<current);
+    p.style.zIndex=i<current?i+1:pages.length-i+1;
+  });
+  const total=pages.length*2;
+  counter.textContent=current===0?'Cover · 1 / '+total:'Page '+(current+1)+' / '+total;
+  prev.disabled=current===0;
+  next.disabled=current===total-1;
+  bar.style.width=((current+1)/total*100)+'%';
+}
+next.addEventListener('click',()=>{if(current<pages.length*2-1){current++;draw();}});
+prev.addEventListener('click',()=>{if(current>0){current--;draw();}});
+draw();
+</script>
+</body>
+</html>
